@@ -1,0 +1,5 @@
+chr9	.	miRNA	124692462	124692484	.	+	.	ID=MIMAT0000256;Alias=MIMAT0000256;Name=hsa-miR-181a-5p;Derives_from=MI0000289
+chr1	.	miRNA	198859044	198859066	.	-	.	ID=MIMAT0000256_1;Alias=MIMAT0000256;Name=hsa-miR-181a-5p;Derives_from=MI0000269
+chr1	.	miRNA_loop	9151714	9151734	.	-	.	ID=hsa-loop-34a;Alias=hsa-loop-34a;Name=hsa-loop-34a;Derives_from=MI0000268
+chr1	.	miRNA	9151735	9151756	.	-	.	ID=MIMAT0000255;Alias=MIMAT0000255;Name=hsa-miR-34a-5p;Derives_from=MI0000268
+chr1	.	moRNA	65058499	65058519	.	-	.	ID=hsa-moR-101-1-5p;Alias=hsa-moR-101-1-5p;Name=hsa-moR-101-1-5p;Derives_from=MI0000103

@@ -1,0 +1,11 @@
+pre	mature	seq	start	end	category	type	S1	S2
+hsa-mir-181a-1-ext	hsa-miR-181a-5p	AACATTCAACGCTGTCGGTGAGT	31	53	exact		100	10
+hsa-mir-181a-1-ext	hsa-miR-181a-5p	AACATTCAACGCTGTCGGTGAG	31	52	shorter_or_longer	3p	20	0
+hsa-mir-181a-1-ext	hsa-miR-181a-5p	AACATTCAACGCTGTCGGTGAGA	31	53	mismatch_1	3p	5	1
+hsa-mir-181a-2-ext	hsa-miR-181a-5p	AACATTCAACGCTGTCGGTGAGT	33	55	exact		100	10
+hsa-mir-181a-2-ext	hsa-miR-181a-5p	AACATTCAACGCTGTCGGTGAG	33	54	shorter_or_longer	3p	20	0
+hsa-mir-181a-2-ext	hsa-miR-181a-5p	ACATTCAACGCTGTCGGTGAGT	34	55	shorter_or_longer	5p	0	3
+hsa-mir-34a-ext	hsa-loop-34a	GTCATTTGTTTTTTCTCTTCA	53	73	exact		0	4
+hsa-mir-34a-ext	hsa-miR-34a-5p	TGGCAGTGTCTTAGCTGGTTGT	31	52	exact		40	60
+hsa-mir-34a-ext	hsa-miR-34a-5p	TGGCAGTGTCTTAGCTGGTTGA	31	52	mismatch_2	3p	0	2
+hsa-mir-101-1-ext	hsa-moR-101-1-5p	TCTCTTTCTCCGTCTCTGGGTC	10	31	exact		7	0

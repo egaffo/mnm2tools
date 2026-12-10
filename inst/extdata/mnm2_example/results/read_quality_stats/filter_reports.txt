@@ -1,0 +1,10 @@
+samples/S1/filtered_reads/S1_raw_filter_report.txt:800 processed reads
+samples/S1/filtered_reads/S1_raw_filter_report.txt:50 reads discarded because 2 or more bases had quality < 20
+samples/S1/filtered_reads/S1_raw_filter_report.txt:5 reads discarded because mean quality was < 30
+samples/S1/filtered_reads/S1_raw_filter_report.txt:0 reads were > 30 nt long
+samples/S1/filtered_reads/S1_raw_filter_report.txt:1 reads discarded because empty or < 15 nt long
+samples/S2/filtered_reads/S2_raw_filter_report.txt:1500 processed reads
+samples/S2/filtered_reads/S2_raw_filter_report.txt:90 reads discarded because 2 or more bases had quality < 20
+samples/S2/filtered_reads/S2_raw_filter_report.txt:7 reads discarded because mean quality was < 30
+samples/S2/filtered_reads/S2_raw_filter_report.txt:0 reads were > 30 nt long
+samples/S2/filtered_reads/S2_raw_filter_report.txt:3 reads discarded because empty or < 15 nt long

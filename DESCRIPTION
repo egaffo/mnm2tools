@@ -1,0 +1,26 @@
+Package: mnm2tools
+Type: Package
+Title: Data Analysis of miR&moRe2 Results
+Version: 0.1.0
+Authors@R:
+    person("Enrico", "Gaffo", email = "enrico.gaffo@unipd.it",
+           role = c("aut", "cre"))
+Description: Tools to analyse the results of the miR&moRe2 small RNA-seq
+    pipeline: collect its tables of microRNA, microRNA-offset RNA and isoform
+    read counts into Bioconductor objects.
+License: GPL (>= 3)
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Depends:
+    R (>= 4.1.0)
+Imports:
+    GenomicRanges,
+    IRanges,
+    S4Vectors,
+    SummarizedExperiment,
+    stats,
+    utils
+Suggests:
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.2

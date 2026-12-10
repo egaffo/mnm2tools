@@ -1,0 +1,5 @@
+name	S1	S2
+hsa-loop-34a	0	4
+hsa-miR-181a-5p	123	12
+hsa-miR-34a-5p	40	62
+hsa-moR-101-1-5p	7	0
