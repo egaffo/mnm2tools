@@ -112,7 +112,7 @@ test_that("real run: parameters of vars.py", {
 })
 
 ## fixtures/mirandmore_run.json: written by miR&moRe2 0.4.0-4-g852abb0
-## (mnm2 master, mirandmore2:v0.5.0-dev image) on a real test project
+## (mnm2 master, image mirandmore2:v0.4.0-4-g852abb0) on a real test project
 test_that("a run file written by miR&moRe2 is read", {
     s <- read_run_info(test_path("fixtures", "mirandmore_run.json"))
     expect_equal(s$mnm2_version, "0.4.0-4-g852abb0")
