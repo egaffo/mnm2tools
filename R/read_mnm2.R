@@ -39,9 +39,31 @@
 #' `results/read_quality_stats/depth.csv` and the read counts of
 #' `results/read_quality_stats/filter_reports.txt` (`filter_processed`,
 #' `filter_low_qual_bases`, `filter_low_mean_qual`, `filter_too_long`,
-#' `filter_too_short`), when those files exist. `metadata()` of both objects
-#' holds `vars_py`, the lines of the run's `vars.py` (if it exists), and
-#' `project_dir`.
+#' `filter_too_short`), when those files exist.
+#'
+#' @section Run settings (`metadata()`):
+#' Both objects have the same `metadata()`:
+#' \describe{
+#'   \item{`mnm2_version`}{The miR&moRe2 version of the run, or `NA` when
+#'     unknown.}
+#'   \item{`parameters`}{A `data.frame` with one row per run parameter:
+#'     `name`, `value` (a string, as the pipeline uses it, e.g. `"30"` or
+#'     `"False"`) and `source` (`vars.py`, `default` or `command line`).}
+#'   \item{`tools`}{The versions of the tools the run used (named character
+#'     vector; empty when unknown).}
+#'   \item{`vars_py`}{The lines of the run's `vars.py` (`NULL` if it does not
+#'     exist).}
+#'   \item{`project_dir`}{The project directory.}
+#' }
+#' When the run wrote `results/mirandmore_run.json`, these come from that
+#' file. Otherwise the version is the `mnm2_version` argument, there are no
+#' tool versions, and the parameters are those set in `vars.py` (the
+#' upper-case names; `vars.py` is evaluated as simple Python assignments of
+#' literals, earlier names and `+`, with a warning for anything else) with
+#' the defaults of miR&moRe2 v0.4.0 for the others (v0.3.0 has the same
+#' defaults, without `HAIRPINS_DIR`). Parameters given on the `mirandmore`
+#' command line are not recorded in a project without
+#' `mirandmore_run.json`, so check that the run did not use any.
 #'
 #' @param project_dir The miR&moRe2 project directory, where the pipeline was
 #'   run (it contains `results/`).
@@ -49,6 +71,9 @@
 #'   column `sample`. Default: `meta.csv` in `project_dir`.
 #' @param results_dir The results directory. Default: `results` in
 #'   `project_dir`.
+#' @param mnm2_version The miR&moRe2 version that made the results, recorded
+#'   in `metadata()` when the run did not write
+#'   `results/mirandmore_run.json` (which has it).
 #'
 #' @return A list with the `SummarizedExperiment` objects `srna` and
 #'   `isoforms`.
@@ -62,7 +87,9 @@
 #' SummarizedExperiment::assay(mnm2$srna, "counts")
 read_mnm2 <- function(project_dir = ".",
                       meta = file.path(project_dir, "meta.csv"),
-                      results_dir = file.path(project_dir, "results")) {
+                      results_dir = file.path(project_dir, "results"),
+                      mnm2_version = NA_character_) {
+    stopifnot(is.character(mnm2_version), length(mnm2_version) == 1)
 
     raw_data_file <- file.path(results_dir, "raw_data.txt")
     variants_file <- file.path(results_dir, "raw_variants.txt")
@@ -119,9 +146,10 @@ read_mnm2 <- function(project_dir = ".",
                                        filter_file)
     }
     vars_file <- file.path(project_dir, "vars.py")
-    md <- list(vars_py = if (file.exists(vars_file)) readLines(vars_file)
-                         else NULL,
-               project_dir = normalizePath(project_dir))
+    md <- c(read_mnm2_settings(vars_file, results_dir, mnm2_version),
+            list(vars_py = if (file.exists(vars_file)) readLines(vars_file)
+                           else NULL,
+                 project_dir = normalizePath(project_dir)))
 
     ## small RNA rows
     loci <- read_srna_gff(gff_file, srnas)

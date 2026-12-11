@@ -7,7 +7,8 @@
 read_mnm2(
   project_dir = ".",
   meta = file.path(project_dir, "meta.csv"),
-  results_dir = file.path(project_dir, "results")
+  results_dir = file.path(project_dir, "results"),
+  mnm2_version = NA_character_
 )
 }
 \arguments{
@@ -19,6 +20,10 @@ column \code{sample}. Default: \code{meta.csv} in \code{project_dir}.}
 
 \item{results_dir}{The results directory. Default: \code{results} in
 \code{project_dir}.}
+
+\item{mnm2_version}{The miR&moRe2 version that made the results, recorded
+in \code{metadata()} when the run did not write
+\code{results/mirandmore_run.json} (which has it).}
 }
 \value{
 A list with the \code{SummarizedExperiment} objects \code{srna} and
@@ -69,9 +74,33 @@ order), then \code{input_reads} and \code{output_reads} from
 \code{results/read_quality_stats/depth.csv} and the read counts of
 \code{results/read_quality_stats/filter_reports.txt} (\code{filter_processed},
 \code{filter_low_qual_bases}, \code{filter_low_mean_qual}, \code{filter_too_long},
-\code{filter_too_short}), when those files exist. \code{metadata()} of both objects
-holds \code{vars_py}, the lines of the run's \code{vars.py} (if it exists), and
-\code{project_dir}.
+\code{filter_too_short}), when those files exist.
+}
+
+\section{Run settings (\code{metadata()})}{
+
+Both objects have the same \code{metadata()}:
+\describe{
+\item{\code{mnm2_version}}{The miR&moRe2 version of the run, or \code{NA} when
+unknown.}
+\item{\code{parameters}}{A \code{data.frame} with one row per run parameter:
+\code{name}, \code{value} (a string, as the pipeline uses it, e.g. \code{"30"} or
+\code{"False"}) and \code{source} (\code{vars.py}, \code{default} or \verb{command line}).}
+\item{\code{tools}}{The versions of the tools the run used (named character
+vector; empty when unknown).}
+\item{\code{vars_py}}{The lines of the run's \code{vars.py} (\code{NULL} if it does not
+exist).}
+\item{\code{project_dir}}{The project directory.}
+}
+When the run wrote \code{results/mirandmore_run.json}, these come from that
+file. Otherwise the version is the \code{mnm2_version} argument, there are no
+tool versions, and the parameters are those set in \code{vars.py} (the
+upper-case names; \code{vars.py} is evaluated as simple Python assignments of
+literals, earlier names and \code{+}, with a warning for anything else) with
+the defaults of miR&moRe2 v0.4.0 for the others (v0.3.0 has the same
+defaults, without \code{HAIRPINS_DIR}). Parameters given on the \code{mirandmore}
+command line are not recorded in a project without
+\code{mirandmore_run.json}, so check that the run did not use any.
 }
 
 \examples{

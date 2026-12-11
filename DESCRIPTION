@@ -16,6 +16,7 @@ Depends:
 Imports:
     GenomicRanges,
     IRanges,
+    jsonlite,
     S4Vectors,
     SummarizedExperiment,
     stats,
