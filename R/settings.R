@@ -67,6 +67,17 @@ read_mnm2_settings <- function(vars_file, results_dir, mnm2_version) {
          tools = character())
 }
 
+## The sample table of a run: its META parameter (`params`, as in
+## metadata()$parameters), relative to the project directory as the pipeline
+## reads it; meta.csv when META is not known
+run_meta_file <- function(params, project_dir) {
+    meta <- params$value[params$name == "META"]
+    if (length(meta) != 1 || is.na(meta) || !nzchar(meta)) meta <- "meta.csv"
+    meta <- path.expand(meta)
+    if (grepl("^(/|[A-Za-z]:[/\\\\])", meta)) meta
+    else file.path(project_dir, meta)
+}
+
 read_run_info <- function(file) {
     info <- jsonlite::fromJSON(file, simplifyVector = FALSE)
     if (!is.list(info) || !identical(info$kind, "run")) {

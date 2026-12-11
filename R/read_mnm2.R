@@ -34,8 +34,8 @@
 #' over the precursors with reads, which gives `raw_data.txt`.
 #'
 #' @section Samples:
-#' `colData` holds the columns of the sample table (`meta.csv`, in its row
-#' order), then `input_reads` and `output_reads` from
+#' `colData` holds the columns of the sample table (the run's `META`, by
+#' default `meta.csv`, in its row order), then `input_reads` and `output_reads` from
 #' `results/read_quality_stats/depth.csv` and the read counts of
 #' `results/read_quality_stats/filter_reports.txt` (`filter_processed`,
 #' `filter_low_qual_bases`, `filter_low_mean_qual`, `filter_too_long`,
@@ -68,7 +68,10 @@
 #' @param project_dir The miR&moRe2 project directory, where the pipeline was
 #'   run (it contains `results/`).
 #' @param meta The sample table, a semicolon separated file with at least the
-#'   column `sample`. Default: `meta.csv` in `project_dir`.
+#'   column `sample`. Default: the `META` parameter of the run (from
+#'   `results/mirandmore_run.json`, else from `vars.py`, else `meta.csv`),
+#'   relative to `project_dir` unless it is an absolute path, as the
+#'   pipeline reads it.
 #' @param results_dir The results directory. Default: `results` in
 #'   `project_dir`.
 #' @param mnm2_version The miR&moRe2 version that made the results, recorded
@@ -86,10 +89,14 @@
 #' mnm2$isoforms
 #' SummarizedExperiment::assay(mnm2$srna, "counts")
 read_mnm2 <- function(project_dir = ".",
-                      meta = file.path(project_dir, "meta.csv"),
+                      meta = NULL,
                       results_dir = file.path(project_dir, "results"),
                       mnm2_version = NA_character_) {
     stopifnot(is.character(mnm2_version), length(mnm2_version) == 1)
+
+    vars_file <- file.path(project_dir, "vars.py")
+    settings <- read_mnm2_settings(vars_file, results_dir, mnm2_version)
+    if (is.null(meta)) meta <- run_meta_file(settings$parameters, project_dir)
 
     raw_data_file <- file.path(results_dir, "raw_data.txt")
     variants_file <- file.path(results_dir, "raw_variants.txt")
@@ -145,8 +152,7 @@ read_mnm2 <- function(project_dir = ".",
                                        read_filter_reports(filter_file),
                                        filter_file)
     }
-    vars_file <- file.path(project_dir, "vars.py")
-    md <- c(read_mnm2_settings(vars_file, results_dir, mnm2_version),
+    md <- c(settings,
             list(vars_py = if (file.exists(vars_file)) readLines(vars_file)
                            else NULL,
                  project_dir = normalizePath(project_dir)))

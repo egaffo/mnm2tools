@@ -6,7 +6,7 @@
 \usage{
 read_mnm2(
   project_dir = ".",
-  meta = file.path(project_dir, "meta.csv"),
+  meta = NULL,
   results_dir = file.path(project_dir, "results"),
   mnm2_version = NA_character_
 )
@@ -16,7 +16,10 @@ read_mnm2(
 run (it contains \verb{results/}).}
 
 \item{meta}{The sample table, a semicolon separated file with at least the
-column \code{sample}. Default: \code{meta.csv} in \code{project_dir}.}
+column \code{sample}. Default: the \code{META} parameter of the run (from
+\code{results/mirandmore_run.json}, else from \code{vars.py}, else \code{meta.csv}),
+relative to \code{project_dir} unless it is an absolute path, as the
+pipeline reads it.}
 
 \item{results_dir}{The results directory. Default: \code{results} in
 \code{project_dir}.}
@@ -69,8 +72,8 @@ over the precursors with reads, which gives \code{raw_data.txt}.
 
 \section{Samples}{
 
-\code{colData} holds the columns of the sample table (\code{meta.csv}, in its row
-order), then \code{input_reads} and \code{output_reads} from
+\code{colData} holds the columns of the sample table (the run's \code{META}, by
+default \code{meta.csv}, in its row order), then \code{input_reads} and \code{output_reads} from
 \code{results/read_quality_stats/depth.csv} and the read counts of
 \code{results/read_quality_stats/filter_reports.txt} (\code{filter_processed},
 \code{filter_low_qual_bases}, \code{filter_low_mean_qual}, \code{filter_too_long},

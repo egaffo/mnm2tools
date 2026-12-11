@@ -120,3 +120,52 @@ test_that("real run: isoforms_to_srna reproduces raw_data.txt", {
     want <- SummarizedExperiment::assay(mnm2$srna)
     expect_equal(got[rownames(want), colnames(want)], want)
 })
+
+test_that("the sample table is the META of vars.py", {
+    dir <- copy_example()
+    file.rename(file.path(dir, "meta.csv"), file.path(dir, "samples.csv"))
+    vars <- file.path(dir, "vars.py")
+    writeLines(sub("^META = .*$", "META = 'samples.csv'", readLines(vars)),
+               vars)
+    se <- read_mnm2(dir)$srna
+    expect_equal(colnames(se), c("S1", "S2"))
+    expect_equal(se$condition, c("A", "B"))
+
+    ## an absolute path
+    abs_meta <- file.path(tempfile("meta_"), "m.csv")
+    dir.create(dirname(abs_meta))
+    file.copy(file.path(dir, "samples.csv"), abs_meta)
+    writeLines(sub("^META = .*$", sprintf("META = '%s'", abs_meta),
+                   readLines(vars)), vars)
+    unlink(file.path(dir, "samples.csv"))
+    expect_equal(colnames(read_mnm2(dir)$srna), c("S1", "S2"))
+
+    ## an explicit meta wins
+    expect_error(read_mnm2(dir, meta = file.path(dir, "none.csv")),
+                 "none.csv")
+})
+
+test_that("the sample table is the META of mirandmore_run.json", {
+    dir <- copy_example()
+    file.rename(file.path(dir, "meta.csv"), file.path(dir, "run_meta.csv"))
+    writeLines(c(
+        '{"format": 1, "kind": "run", "mirandmore_version": "0.5.0",',
+        ' "parameters": {"META": "run_meta.csv"},',
+        ' "parameter_sources": {"META": "command line"}, "tools": {}}'),
+        file.path(dir, "results", "mirandmore_run.json"))
+    expect_equal(colnames(read_mnm2(dir)$srna), c("S1", "S2"))
+})
+
+test_that("without vars.py the sample table is meta.csv", {
+    dir <- copy_example()
+    unlink(file.path(dir, "vars.py"))
+    expect_equal(colnames(read_mnm2(dir)$srna), c("S1", "S2"))
+})
+
+test_that("real test project: META is test_meta.csv", {
+    prj <- Sys.getenv("MNM2_TEST_PROJECT_META", "")
+    skip_if_not(file.exists(file.path(prj, "results", "raw_data.txt")),
+                "no real test run results")
+    se <- read_mnm2(prj)$srna
+    expect_equal(ncol(se), 24L)
+})
