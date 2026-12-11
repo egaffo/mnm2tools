@@ -111,7 +111,8 @@ test_that("sample mismatches and missing files are errors", {
 test_that("real run: isoforms_to_srna reproduces raw_data.txt", {
     prj <- Sys.getenv("MNM2_TEST_PROJECT",
                       "")
-    skip_if_not(dir.exists(file.path(prj, "results")), "no real run")
+    skip_if_not(file.exists(file.path(prj, "results", "raw_data.txt")),
+                "no real run results")
     mnm2 <- read_mnm2(prj)
     rd <- SummarizedExperiment::rowData(mnm2$isoforms)
     got <- isoforms_to_srna(SummarizedExperiment::assay(mnm2$isoforms),

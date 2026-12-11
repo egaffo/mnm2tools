@@ -110,3 +110,22 @@ test_that("real run: parameters of vars.py", {
     expect_false(anyNA(vars))
     expect_true(all(grepl("^[A-Z_]+$", names(vars))))
 })
+
+## fixtures/mirandmore_run.json: written by miR&moRe2 0.4.0-4-g852abb0
+## (mnm2 master, mirandmore2:v0.5.0-dev image) on a real test project
+test_that("a run file written by miR&moRe2 is read", {
+    s <- read_run_info(test_path("fixtures", "mirandmore_run.json"))
+    expect_equal(s$mnm2_version, "0.4.0-4-g852abb0")
+    expect_true(all(s$parameters$source %in%
+                        c("vars.py", "default", "command line")))
+    expect_equal(s$parameters$value[s$parameters$name == "CPUS"], "8")
+    expect_equal(s$parameters$source[s$parameters$name == "SPECIES"],
+                 "default")
+    expect_true(all(c("bowtie", "cutadapt", "samtools") %in% names(s$tools)))
+    ## the defaults table of this package has the same parameters
+    expect_setequal(s$parameters$name, mnm2_default_parameters$name)
+    def <- s$parameters[s$parameters$source == "default", ]
+    expect_equal(def$value,
+                 mnm2_default_parameters$value[
+                     match(def$name, mnm2_default_parameters$name)])
+})
