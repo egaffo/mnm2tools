@@ -103,8 +103,7 @@ test_that("parse_vars_py evaluates simple Python assignments", {
 
 ## Real run, only where it is available
 test_that("real run: parameters of vars.py", {
-    prj <- Sys.getenv("MNM2_TEST_PROJECT",
-                      "")
+    prj <- Sys.getenv("MNM2_TEST_PROJECT", "")
     skip_if_not(file.exists(file.path(prj, "vars.py")), "no real run")
     vars <- parse_vars_py(readLines(file.path(prj, "vars.py")))
     expect_false(anyNA(vars))

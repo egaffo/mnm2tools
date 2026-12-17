@@ -109,8 +109,7 @@ test_that("sample mismatches and missing files are errors", {
 
 ## Real run, only where it is available
 test_that("real run: isoforms_to_srna reproduces raw_data.txt", {
-    prj <- Sys.getenv("MNM2_TEST_PROJECT",
-                      "")
+    prj <- Sys.getenv("MNM2_TEST_PROJECT", "")
     skip_if_not(file.exists(file.path(prj, "results", "raw_data.txt")),
                 "no real run results")
     mnm2 <- read_mnm2(prj)
@@ -162,10 +161,17 @@ test_that("without vars.py the sample table is meta.csv", {
     expect_equal(colnames(read_mnm2(dir)$srna), c("S1", "S2"))
 })
 
-test_that("real test project: META is test_meta.csv", {
-    prj <- Sys.getenv("MNM2_TEST_PROJECT_META", "")
+## Real run, only where it is available
+test_that("real run: the samples are those of the run's META, in its order", {
+    prj <- Sys.getenv("MNM2_TEST_PROJECT", "")
     skip_if_not(file.exists(file.path(prj, "results", "raw_data.txt")),
-                "no real test run results")
+                "no real run results")
     se <- read_mnm2(prj)$srna
-    expect_equal(ncol(se), 24L)
+    p <- S4Vectors::metadata(se)$parameters
+    meta <- p$value[p$name == "META"]
+    if (length(meta) == 0 || meta == "") meta <- "meta.csv"
+    if (!startsWith(meta, "/")) meta <- file.path(prj, meta)
+    samples <- utils::read.table(meta, sep = ";", header = TRUE,
+                                 colClasses = "character")$sample
+    expect_identical(colnames(se), samples)
 })
